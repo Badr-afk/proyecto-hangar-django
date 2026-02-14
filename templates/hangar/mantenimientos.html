@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Historial de Servicios</h2>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Avión</th>
+                <th>Servicios</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orden in ordenes %}
+            <tr>
+                <td>{{ orden.fecha_programada|date:"d/m/Y H:i" }}</td>
+                <td>{{ orden.avion.matricula }}</td>
+                <td>
+                    {% for servicio in orden.servicios.all %}
+                        <span class="badge badge-warning">{{ servicio.nombre }}</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% if orden.completado %}
+                        <span class="badge badge-success">Finalizado</span>
+                    {% else %}
+                        <span class="badge badge-warning">En Proceso</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No hay mantenimientos programados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

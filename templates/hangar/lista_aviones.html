@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex-header">
+    <h2>Mi Flota Aérea</h2>
+    <a href="{% url 'crear_avion' %}" class="btn btn-success">Registrar Nuevo Avión</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Matrícula</th>
+                <th>Modelo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for avion in aviones %}
+            <tr>
+                <td>{{ avion.matricula }}</td>
+                <td>{{ avion.modelo }}</td>
+                <td>
+                    {% if avion.en_vuelo %}
+                        <span class="badge badge-warning">En Vuelo</span>
+                    {% else %}
+                        <span class="badge badge-success">En Hangar</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'editar_avion' avion.id %}" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'eliminar_avion' avion.id %}" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align:center; padding: 30px;">
+                    No hay aviones registrados en su hangar.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

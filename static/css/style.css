@@ -1,0 +1,250 @@
+/* --- VARIABLES DE DISEÑO --- */
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-gradient: radial-gradient(circle at top right, #1a1a2e, #000000);
+    --card-bg: rgba(30, 30, 30, 0.7); /* Efecto cristal oscuro */
+    --gold: #d4af37;
+    --gold-gradient: linear-gradient(135deg, #d4af37 0%, #c5a028 100%);
+    --gold-hover: linear-gradient(135deg, #f3d056 0%, #d4af37 100%);
+    --text-main: #f0f0f0;
+    --text-muted: #a0a0a0;
+    --danger: #ff4d4d;
+    --success: #00e676;
+    --border-color: rgba(212, 175, 55, 0.2); /* Borde dorado sutil */
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed; /* El fondo no se mueve al hacer scroll */
+    color: var(--text-main);
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Títulos de Lujo */
+h2, h3, h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+/* --- BARRA DE NAVEGACIÓN --- */
+.navbar {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px); /* Efecto borroso detrás */
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Texto con color degradado */
+}
+
+.nav-links a, .nav-links button {
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+}
+
+.nav-links a:hover, .nav-links button:hover {
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 20px;
+    animation: fadeIn 0.8s ease-in-out; /* Animación de entrada */
+}
+
+/* --- TARJETAS (CARDS) --- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(5px);
+}
+
+/* --- BOTONES PREMIUM --- */
+.btn {
+    padding: 12px 24px;
+    border-radius: 50px; /* Botones redondos modernos */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Se eleva un poco */
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+}
+
+.btn-success {
+    background: var(--gold-gradient);
+    color: #000;
+}
+
+.btn-success:hover {
+    background: var(--gold-hover);
+}
+
+.btn-primary {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.btn-primary:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+.btn-danger {
+    background: rgba(255, 77, 77, 0.1);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* --- TABLAS ESTILIZADAS --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Espacio entre filas */
+    margin-top: 10px;
+}
+
+th {
+    text-align: left;
+    padding: 15px 20px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+tbody tr {
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.3s;
+}
+
+tbody tr:hover {
+    background: rgba(212, 175, 55, 0.1); /* Brillo dorado al pasar el mouse */
+}
+
+td {
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+td:first-child { border-radius: 8px 0 0 8px; border-left: 1px solid rgba(255,255,255,0.05); }
+td:last-child { border-radius: 0 8px 8px 0; border-right: 1px solid rgba(255,255,255,0.05); }
+
+/* --- BADGES (Etiquetas de estado) --- */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-warning {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid #ffc107;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.2); /* Efecto neón */
+}
+
+.badge-success {
+    background: rgba(0, 230, 118, 0.15);
+    color: var(--success);
+    border: 1px solid var(--success);
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.2);
+}
+
+/* --- FORMULARIOS --- */
+.form-group { margin-bottom: 20px; }
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+
+input[type="text"], input[type="password"], input[type="date"], select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.3s;
+    box-sizing: border-box; 
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* --- UTILIDADES --- */
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}   
