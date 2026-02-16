@@ -5,10 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hangar Privado</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2" />
   </head>
   <body>
     <nav class="navbar">
@@ -22,11 +22,18 @@
           </form>
         {% else %}
           <a href="{% url 'login' %}">Iniciar Sesión</a>
+          <a href="{% url 'registro' %}" class="btn btn-primary" style="padding: 5px 15px; margin-left: 10px;">Registrarse</a>
         {% endif %}
       </div>
     </nav>
 
     <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div style="padding: 10px; margin-bottom: 20px; background: rgba(255,255,255,0.1); border-radius: 5px; color: #fff;">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
       {% block content %}
 
       {% endblock %}
